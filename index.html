@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고등학교 생활 표현 사전</title>
+<meta name="claude:search" content="한국 고등학교 생활에서 쓰는 표현(야자, 가정통신문, 수행평가, 지필평가, 수능, 수시, 정시 등)을 학교 생활, 평가, 진로·진학 세 묶음으로 나눠 온라인 사전처럼 찾아보는 페이지. 뜻풀이, 러시아어 번역, 한국어 발음 재생, 상황별 예문을 보여준다. 다문화 학생을 위한 학교 생활 가이드북 용어집.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* layout: one narrow column, list view and entry view swap by hash */
+:root{--bg:#eef1f6;--surface:#fff;--ink:#14213d;--muted:#566176;--accent:#1d4ed8;--accent-ink:#fff;--hl:#ffe14d;--line:#d3dae6;--soft:#e6ecf8;
+--font:'Noto Sans KR','Noto Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1624;--surface:#17223a;--ink:#e8edf7;--muted:#9aa7bf;--accent:#8fb0ff;--accent-ink:#0f1624;--hl:#8a7a1f;--line:#2a3752;--soft:#1f2d4a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1624;--surface:#17223a;--ink:#e8edf7;--muted:#9aa7bf;--accent:#8fb0ff;--accent-ink:#0f1624;--hl:#8a7a1f;--line:#2a3752;--soft:#1f2d4a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6;-webkit-text-size-adjust:100%}
+h1,h2,h3{text-wrap:balance;margin:0}
+button,input{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+.top{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand h1{font-size:1.5rem;font-weight:900;letter-spacing:-.02em}
+.brand span{color:var(--muted);font-size:.9rem}
+.search{position:relative}
+.search input{width:100%;padding:14px 16px 14px 46px;border:2px solid var(--line);border-radius:12px;background:var(--surface);font-size:1.05rem}
+.search input:focus{border-color:var(--accent);outline:none}
+.search svg{position:absolute;left:15px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--muted)}
+.speed{display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--muted);cursor:pointer;width:fit-content}
+.speed input{width:20px;height:20px;accent-color:var(--accent)}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>고등학교 생활 표현 사전</h1>
+      <span>Словарь школьной жизни</span>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="검색 · Поиск (예: 야자, ㅇㅈ, Вечерняя)" autocomplete="off" aria-label="표현 검색">
+    </div>
+    <label class="speed" for="slow"><input id="slow" type="checkbox"> 천천히 듣기 · Слушать медленно</label>
+  </header>
+
+  <style>
+  .count{color:var(--muted);font-size:.88rem;margin:0 2px 10px}
+  .list{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+  .item{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;transition:border-color .15s,transform .15s}
+  .item:hover{border-color:var(--accent)}
+  .item:active{transform:scale(.99)}
+  .item .w{font-size:1.45rem;font-weight:900;letter-spacing:-.02em}
+  .item .full{font-size:.85rem;color:var(--muted);font-weight:400;margin-left:8px;letter-spacing:0}
+  .item .ru{grid-column:1;color:var(--muted);font-size:.95rem}
+  .chip{grid-row:1/3;grid-column:2;align-self:center;font-size:.78rem;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--accent);font-weight:700;white-space:nowrap}
+  #list{gap:26px}
+  .grp .list{gap:10px}
+  .grp h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:1.05rem;font-weight:900;margin:0 2px 10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+  .grp h2 span{font-size:.85rem;font-weight:500;color:var(--muted)}
+  .empty{padding:28px 16px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:14px}
+  </style>
+  <main id="listView" aria-live="polite">
+    <p class="count" id="count"></p>
+    <ul class="list" id="list"></ul>
+  </main>
+
+  <style>
+  .back{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:700;margin-bottom:14px;padding:6px 0}
+  .back svg{width:18px;height:18px}
+  .head{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 18px;display:flex;flex-direction:column;gap:14px}
+  .head .cat{font-size:.8rem;font-weight:700;color:var(--accent)}
+  .hw{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .hw h2{font-size:clamp(2.2rem,11vw,3.2rem);font-weight:900;letter-spacing:-.03em;line-height:1.15;background:linear-gradient(transparent 62%,var(--hl) 62%);padding:0 4px;margin-left:-4px}
+  .play{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer}
+  .play svg{width:22px;height:22px}
+  .play.on{box-shadow:0 0 0 4px var(--soft);animation:pulse 1s infinite alternate}
+  @keyframes pulse{to{opacity:.7}}
+  .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:.95rem}
+  .meta dt{color:var(--muted)}
+  .meta dd{margin:0}
+  .meta .big{font-size:1.1rem;font-weight:700}
+  .sec{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .sec h3{font-size:.85rem;color:var(--muted);font-weight:700;letter-spacing:.02em;margin-bottom:10px}
+  .sec p{margin:0 0 10px}
+  .ko-m{font-size:1.1rem;font-weight:500}
+  .ru-m{color:var(--muted)}
+  .tip{margin-top:12px;padding:12px 14px;background:var(--soft);border-radius:12px;font-size:.95rem}
+  .tip .ru-m{margin-top:4px;display:block;font-size:.92rem}
+  .ex{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+  .ex:first-of-type{border-top:0;padding-top:4px}
+  .ex .who{grid-column:1/-1;font-size:.78rem;font-weight:700;color:var(--accent)}
+  .ex .k{font-size:1.1rem;font-weight:500}
+  .ex .r{grid-column:1;color:var(--muted);font-size:.95rem}
+  .mini{grid-row:2/4;grid-column:2;align-self:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--accent);display:grid;place-items:center;cursor:pointer}
+  .mini svg{width:20px;height:20px}
+  .mini.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .rel{display:flex;flex-wrap:wrap;gap:8px}
+  .rel a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-weight:700}
+  .rel a:hover{border-color:var(--accent);color:var(--accent)}
+  .note{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:.9rem;display:none}
+  .note.show{display:block}
+  </style>
+  <main id="detailView" hidden></main>
+
+  <style>
+  .foot{margin-top:28px;font-size:.82rem;color:var(--muted);text-align:center}
+  </style>
+  <p class="foot">음성은 기기에 들어 있는 한국어 음성(TTS)으로 재생돼요.<br>Звук воспроизводится встроенным корейским голосом вашего устройства.</p>
+</div>
+
+<script>
+const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICON_BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
+
+const ENTRIES=[
+{id:'yaja',ko:'야자',full:'야간자율학습',cat:'life',pron:'야자',pronFull:'야간자율학씁',romaja:'yaja',ruTr:'яджа',
+ ruWord:'Вечерняя самоподготовка',
+ mKo:'저녁을 먹은 뒤에 학교에 남아서, 밤에 스스로 공부하는 시간이에요.',
+ mRu:'Вечерние занятия в школе: после ужина ученики остаются в школе и самостоятельно учатся до позднего вечера.',
+ tipKo:'이름에 “자율”이 있지만, 많은 학교에서 신청해야 하고 빠지려면 선생님께 허락을 받아야 해요.',
+ tipRu:'В названии есть слово «자율» (самостоятельный), но во многих школах нужно подать заявление, а чтобы пропустить занятие, нужно разрешение учителя.',
+ ex:[
+  {who:'친구와',ko:'오늘 야자 해?',ru:'Ты сегодня остаёшься на вечерние занятия?'},
+  {who:'선생님께',ko:'선생님, 저 야자 신청하고 싶어요.',ru:'Учитель, я хочу записаться на вечерние занятия.'},
+  {who:'선생님께',ko:'몸이 안 좋아서 오늘 야자를 빠져도 될까요?',ru:'Мне нездоровится. Можно сегодня пропустить вечерние занятия?'},
+  {who:'친구와',ko:'야자 끝나고 같이 가자.',ru:'Давай пойдём вместе после вечерних занятий.'}],
+ rel:['bangkwa','gajeong']},
+{id:'saenggibu',ko:'생기부',full:'학교생활기록부',cat:'path',pron:'생기부',pronFull:'학교생활기록뿌',romaja:'saenggibu',ruTr:'сэнгибу',
+ ruWord:'Личное дело ученика',
+ mKo:'학교가 학생의 성적, 출결, 동아리, 봉사활동, 수상, 선생님의 평가를 기록해 두는 공식 서류예요.',
+ mRu:'Официальный школьный документ, в котором записаны оценки, посещаемость, кружки, волонтёрская работа, награды и характеристика от учителей.',
+ tipKo:'대학이 입학할 학생을 뽑을 때 이 서류를 봐요. 마음대로 고칠 수 없어서 1학년 때부터 잘 관리하는 게 중요해요.',
+ tipRu:'Университеты смотрят этот документ при отборе. Самому исправить его нельзя, поэтому важно следить за ним с первого класса старшей школы.',
+ ex:[
+  {who:'친구와',ko:'동아리 활동도 생기부에 들어가?',ru:'Участие в кружке тоже записывается в личное дело?'},
+  {who:'선생님께',ko:'선생님, 제 봉사활동 시간이 생기부에 들어갔는지 확인하고 싶어요.',ru:'Учитель, я хочу проверить, внесены ли мои часы волонтёрской работы в личное дело.'},
+  {who:'친구와',ko:'생기부 관리를 잘해야 수시에 유리해.',ru:'Нужно хорошо вести личное дело — это помогает при раннем наборе (수시).'},
+  {who:'선생님께',ko:'생기부 내용 중에 틀린 게 있는 것 같아요.',ru:'Кажется, в личном деле есть ошибка.'}],
+ rel:['susi','suhaeng']},
+{id:'susi',ko:'수시',full:'수시모집',cat:'path',pron:'수시',pronFull:'수시모집',romaja:'susi',ruTr:'суси',
+ ruWord:'Ранний набор в вуз',
+ mKo:'수능 시험을 보기 전에 대학에 지원하는 입학 방법이에요. 학교 성적(내신), 생기부, 면접, 논술 등으로 뽑아요.',
+ mRu:'Ранний набор в вузы: документы подают до экзамена Сунын (수능). Отбирают по школьным оценкам, личному делу, собеседованию и эссе.',
+ tipKo:'보통 고3 9월에 지원하고, 최대 6번 지원할 수 있어요.',
+ tipRu:'Обычно документы подают в сентябре выпускного класса. Всего можно подать не более 6 заявок.',
+ ex:[
+  {who:'친구와',ko:'너는 수시로 갈 거야, 정시로 갈 거야?',ru:'Ты будешь поступать по раннему набору или по регулярному?'},
+  {who:'선생님께',ko:'수시 원서는 언제까지 내야 해요?',ru:'До какого числа нужно подать заявку на ранний набор?'},
+  {who:'친구와',ko:'수시는 내신이랑 생기부가 중요해.',ru:'При раннем наборе важны школьные оценки и личное дело.'},
+  {who:'선생님께',ko:'수시 면접은 어떻게 준비해야 해요?',ru:'Как готовиться к собеседованию при раннем наборе?'}],
+ rel:['jeongsi','saenggibu']},
+{id:'jeongsi',ko:'정시',full:'정시모집',cat:'path',pron:'정시',pronFull:'정시모집',romaja:'jeongsi',ruTr:'чонси',
+ ruWord:'Регулярный набор в вуз',
+ mKo:'수능 시험을 본 뒤에 대학에 지원하는 입학 방법이에요. 수능 점수가 가장 중요해요.',
+ mRu:'Регулярный набор в вузы: документы подают после экзамена Сунын (수능). Главное — баллы за экзамен.',
+ tipKo:'보통 12월 말부터 1월 사이에 지원해요. 가·나·다군에서 한 번씩, 모두 3번 지원할 수 있어요.',
+ tipRu:'Обычно документы подают с конца декабря по январь: по одной заявке в каждой из групп 가, 나, 다, всего 3.',
+ ex:[
+  {who:'친구와',ko:'수시에서 떨어져도 정시가 있어.',ru:'Даже если не пройдёшь по раннему набору, есть ещё регулярный.'},
+  {who:'선생님께',ko:'정시 지원은 어떻게 하는 거예요?',ru:'Как подавать заявку на регулярный набор?'},
+  {who:'친구와',ko:'나는 정시를 준비하고 있어.',ru:'Я готовлюсь к регулярному набору.'},
+  {who:'선생님께',ko:'정시는 수능 점수를 어떻게 계산해요?',ru:'Как считаются баллы Сунын при регулярном наборе?'}],
+ rel:['susi','suneung']},
+{id:'suhaeng',ko:'수행평가',full:'수행평가',cat:'eval',pron:'수행평까',pronFull:'수행평까',romaja:'suhaengpyeongga',ruTr:'сухэнпхёнкка',
+ ruWord:'Оценка за практические задания',
+ mKo:'시험이 아니라 발표, 보고서, 실험, 만들기 같은 활동으로 점수를 받는 평가예요. 학기 성적에 들어가요.',
+ mRu:'Оценка за практические задания вместо контрольной: презентации, отчёты, опыты, проекты. Входит в итоговую оценку за семестр.',
+ tipKo:'마감 날짜가 있어서 놓치면 점수를 못 받을 수 있어요. 일정은 선생님께 미리 확인하세요.',
+ tipRu:'У заданий есть сроки, и если пропустить, можно потерять баллы. Заранее уточняйте сроки у учителя.',
+ ex:[
+  {who:'친구와',ko:'내일 수행평가 발표 준비했어?',ru:'Ты подготовился к завтрашней презентации (практическое задание)?'},
+  {who:'선생님께',ko:'수행평가 제출 기한을 하루만 늦춰 주실 수 있어요?',ru:'Можно продлить срок сдачи практического задания на один день?'},
+  {who:'선생님께',ko:'이번 수행평가는 어떤 기준으로 점수를 주세요?',ru:'По каким критериям вы ставите оценку за это задание?'},
+  {who:'친구와',ko:'수행평가가 많아서 너무 바빠.',ru:'У меня столько практических заданий, что я очень занят.'}],
+ rel:['jipil','saenggibu']},
+{id:'gajeong',ko:'가정통신문',full:'가정통신문',cat:'life',pron:'가정통신문',pronFull:'가정통신문',romaja:'gajeongtongsinmun',ruTr:'каджонтхонсинмун',
+ ruWord:'Школьное письмо для родителей',
+ mKo:'학교가 학부모(보호자)에게 보내는 안내문이에요. 학교 행사, 준비물, 신청, 비용, 동의서 같은 내용이 있어요.',
+ mRu:'Информационное письмо, которое школа отправляет родителям (опекунам): о мероприятиях, необходимых вещах, записи на занятия, оплате, согласии.',
+ tipKo:'부모님이 읽고 서명해서 다시 내야 하는 경우도 있어요. 내용이 어려우면 선생님께 물어보세요.',
+ tipRu:'Иногда родители должны прочитать письмо, подписать и вернуть его в школу. Если содержание трудно понять, спросите учителя.',
+ ex:[
+  {who:'친구와',ko:'가정통신문 받았어? 내일까지 내야 해.',ru:'Ты получил школьное письмо для родителей? Его нужно сдать завтра.'},
+  {who:'선생님께',ko:'선생님, 가정통신문 내용을 잘 모르겠어요. 설명해 주실 수 있어요?',ru:'Учитель, я не совсем понимаю содержание письма. Не могли бы вы объяснить?'},
+  {who:'선생님께',ko:'부모님께 가정통신문을 보여 드렸어요. 서명도 받았어요.',ru:'Я показал письмо родителям. Подпись тоже получил.'},
+  {who:'친구와',ko:'가정통신문에 체험학습 날짜가 나와 있어.',ru:'В письме для родителей указана дата выездного занятия.'}],
+ rel:['bangkwa','yaja']},
+{id:'bangkwa',ko:'방과후교실',full:'방과후교실',cat:'life',pron:'방과후교실',pronFull:'방과후교실',romaja:'banggwahugyosil',ruTr:'пангвахугёсиль',
+ ruWord:'Занятия после уроков',
+ mKo:'수업이 끝난 뒤에 학교에서 듣는 선택 수업이에요. 교과 공부, 악기, 코딩, 운동 같은 프로그램이 있어요.',
+ mRu:'Занятия по выбору, которые проходят в школе после уроков: подтягивание по предметам, музыка, программирование, спорт и другое.',
+ tipKo:'보통 학기 초에 신청해요. 학교와 프로그램에 따라 돈을 내는 수업도 있고, 무료 수업도 있어요.',
+ tipRu:'Обычно записываются в начале семестра. В зависимости от школы и программы занятия бывают платными или бесплатными.',
+ ex:[
+  {who:'친구와',ko:'방과후교실 뭐 신청했어?',ru:'На какие занятия после уроков ты записался?'},
+  {who:'선생님께',ko:'방과후교실은 어떻게 신청해요?',ru:'Как записаться на занятия после уроков?'},
+  {who:'선생님께',ko:'방과후교실 수업료가 있어요?',ru:'Эти занятия платные?'},
+  {who:'친구와',ko:'방과후교실 끝나고 같이 저녁 먹자.',ru:'Давай поужинаем вместе после занятий.'}],
+ rel:['yaja','gajeong']},
+{id:'jipil',ko:'지필평가',full:'지필평가',cat:'eval',pron:'지필평까',pronFull:'지필평까',romaja:'jipilpyeongga',ruTr:'чипхильпхёнкка',
+ ruWord:'Письменный экзамен',
+ mKo:'종이 시험지에 답을 쓰는 평가예요. 보통 중간고사와 기말고사가 있어요.',
+ mRu:'Оценка в форме письменной работы на бумаге. Обычно это экзамены в середине и в конце семестра.',
+ tipKo:'지필평가와 수행평가 점수를 합쳐서 학기 성적이 돼요. 과목마다 비율이 달라요.',
+ tipRu:'Оценка за семестр складывается из баллов за письменный экзамен и практические задания. Соотношение зависит от предмета.',
+ ex:[
+  {who:'친구와',ko:'다음 주가 지필평가야. 공부 많이 했어?',ru:'На следующей неделе письменные экзамены. Ты много занимался?'},
+  {who:'선생님께',ko:'지필평가 범위가 어디까지예요?',ru:'До какого материала охватывает письменный экзамен?'},
+  {who:'선생님께',ko:'지필평가랑 수행평가 비율이 어떻게 돼요?',ru:'Каково соотношение письменного экзамена и практических заданий?'},
+  {who:'친구와',ko:'지필평가 끝나면 같이 놀자.',ru:'Давай погуляем, когда закончатся экзамены.'}],
+ rel:['suhaeng','suneung']},
+{id:'gonggyo',ko:'공교과',full:'공동교육과정',cat:'eval',pron:'공교과',pronFull:'공동교육꽈정',romaja:'gonggyogwa',ruTr:'конгёгва',
+ ruWord:'Совместная учебная программа школ',
+ mKo:'우리 학교에 없는 과목을 다른 학교와 함께 운영해서 듣는 수업이에요. 다른 학교에 가서 듣거나 온라인으로 듣기도 해요.',
+ mRu:'Занятия по предметам, которых нет в вашей школе: несколько школ организуют их вместе. Ходят в другую школу или учатся онлайн.',
+ tipKo:'듣고 싶은 과목을 골라서 진로에 필요한 공부를 할 수 있어요. 신청 기간과 이동 방법은 선생님께 미리 확인하세요.',
+ tipRu:'Можно выбрать нужные для будущей профессии предметы. Сроки записи и способ добраться заранее уточните у учителя.',
+ ex:[
+  {who:'친구와',ko:'너 공교과 신청했어?',ru:'Ты записался на совместную программу (공교과)?'},
+  {who:'선생님께',ko:'공교과로 들을 수 있는 과목이 뭐가 있어요?',ru:'Какие предметы можно выбрать по совместной программе?'},
+  {who:'선생님께',ko:'공교과 수업은 어디에서 들어요?',ru:'Где проходят занятия по совместной программе?'},
+  {who:'친구와',ko:'공교과 수업도 생기부에 기록돼?',ru:'Занятия по совместной программе тоже записываются в личное дело?'}],
+ rel:['jipil','saenggibu']},
+{id:'suneung',ko:'수능',full:'대학수학능력시험',cat:'path',pron:'수능',pronFull:'대학수학능력시험',romaja:'suneung',ruTr:'сунын',
+ ruWord:'Сунын, общенациональный экзамен для поступления в вуз',
+ mKo:'대학에 가기 위해 전국에서 같은 날 보는 시험이에요. 국어, 수학, 영어, 한국사, 탐구 과목을 봐요.',
+ mRu:'Общенациональный экзамен для поступления в университеты, который сдают в один день по всей стране. Предметы: корейский язык, математика, английский, история Кореи и предметы по выбору.',
+ tipKo:'1년에 한 번, 보통 11월에 봐요. 정시에서 가장 중요하고, 수시에서도 “수능 최저”를 요구하는 대학이 있어요.',
+ tipRu:'Проходит раз в год, обычно в ноябре. Важнее всего при регулярном наборе, а некоторые вузы требуют минимальный балл Сунын (수능 최저) и при раннем наборе.',
+ ex:[
+  {who:'친구와',ko:'수능까지 며칠 남았어?',ru:'Сколько дней осталось до Сунына?'},
+  {who:'선생님께',ko:'수능 접수는 어떻게 해요?',ru:'Как подать заявку на Сунын?'},
+  {who:'선생님께',ko:'수능 최저 기준이 뭐예요?',ru:'Что такое минимальные требования по Суныну?'},
+  {who:'친구와',ko:'수능 끝나면 뭐 하고 싶어?',ru:'Что ты хочешь сделать, когда Сунын закончится?'}],
+ rel:['jeongsi','susi']}
+];
+
+const CATS=[
+ {id:'life',ko:'학교 생활 관련',ru:'Школьная жизнь',short:'학교 생활'},
+ {id:'eval',ko:'평가 관련',ru:'Оценивание',short:'평가'},
+ {id:'path',ko:'생기부/진로·진학 관련',ru:'Личное дело и поступление',short:'진로·진학'}
+];
+const catOf=e=>CATS.find(c=>c.id===e.cat);
+const ORDER=['yaja','gajeong','bangkwa','suhaeng','jipil','gonggyo','saenggibu','suneung','susi','jeongsi'];
+ENTRIES.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const choseong=s=>[...s].map(c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?CHO[Math.floor(n/588)]:c}).join('');
+ENTRIES.forEach(e=>{
+  e.hay=[e.ko,e.full,e.romaja,e.ruTr,e.ruWord,e.mKo,e.mRu,catOf(e).ko,catOf(e).ru].join(' ').toLowerCase();
+  e.cho=choseong(e.ko+' '+e.full);
+});
+const byId=Object.fromEntries(ENTRIES.map(e=>[e.id,e]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* ---- list view ---- */
+function renderList(){
+  const q=$('q').value.trim().toLowerCase();
+  const rows=ENTRIES.filter(e=>!q||e.hay.includes(q)||e.cho.includes(q));
+  $('count').textContent=rows.length?`${rows.length}개 표현 · ${rows.length} выражений`:'';
+  const item=e=>`
+    <li><a class="item" href="#${e.id}">
+      <span><span class="w">${esc(e.ko)}</span>${e.full!==e.ko?`<span class="full">${esc(e.full)}</span>`:''}</span>
+      <span class="chip">${esc(catOf(e).short)}</span>
+      <span class="ru">${esc(e.ruWord)}</span>
+    </a></li>`;
+  $('list').innerHTML=rows.length?CATS.map(c=>{
+    const g=rows.filter(e=>e.cat===c.id);
+    return g.length?`<li class="grp"><h2>${esc(c.ko)}<span>${esc(c.ru)}</span></h2><ul class="list">${g.map(item).join('')}</ul></li>`:'';
+  }).join(''):
+    '<li class="empty">찾는 표현이 없어요.<br>Ничего не найдено.</li>';
+}
+
+/* ---- detail view ---- */
+function renderDetail(e){
+  const rel=e.rel.map(id=>byId[id]).filter(Boolean);
+  $('detailView').innerHTML=`
+  <a class="back" href="#">${ICON_BACK} 목록 · Список</a>
+  <section class="head">
+    <span class="cat">${esc(catOf(e).ko)}</span>
+    <div class="hw">
+      <h2>${esc(e.ko)}</h2>
+      <button class="play" type="button" data-say="${esc(e.ko)}" aria-label="${esc(e.ko)} 발음 듣기">${ICON_PLAY} 듣기 · Слушать</button>
+    </div>
+    <dl class="meta">
+      ${e.full!==e.ko?`<dt>원래 말</dt><dd>${esc(e.full)}</dd>`:''}
+      <dt>한글 발음</dt><dd class="big">[${esc(e.pron)}]</dd>
+      <dt>Произношение</dt><dd class="big">${esc(e.ruTr)}</dd>
+      <dt>Romaja</dt><dd>${esc(e.romaja)}</dd>
+    </dl>
+    <div class="note" id="note"></div>
+  </section>
+
+  <section class="sec">
+    <h3>뜻 · ЗНАЧЕНИЕ</h3>
+    <p class="ko-m">${esc(e.mKo)}</p>
+    <p class="ru-m"><b>${esc(e.ruWord)}.</b> ${esc(e.mRu)}</p>
+    <div class="tip">${esc(e.tipKo)}<span class="ru-m">${esc(e.tipRu)}</span></div>
+  </section>
+
+  <section class="sec">
+    <h3>예문 · ПРИМЕРЫ</h3>
+    ${e.ex.map(x=>`
+    <div class="ex">
+      <span class="who">${esc(x.who)}</span>
+      <span class="k">${esc(x.ko)}</span>
+      <span class="r">${esc(x.ru)}</span>
+      <button class="mini" type="button" data-say="${esc(x.ko)}" aria-label="예문 듣기: ${esc(x.ko)}">${ICON_PLAY}</button>
+    </div>`).join('')}
+  </section>
+
+  <section class="sec">
+    <h3>같이 알아두면 좋은 표현 · СВЯЗАННЫЕ СЛОВА</h3>
+    <div class="rel">${rel.map(r=>`<a href="#${r.id}">${esc(r.ko)}</a>`).join('')}</div>
+  </section>`;
+}
+
+/* ---- routing: #id shows an entry, empty hash shows the list ---- */
+function route(){
+  const id=decodeURIComponent(location.hash.slice(1));
+  const e=byId[id];
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  $('listView').hidden=!!e;
+  $('detailView').hidden=!e;
+  document.querySelector('.search').hidden=!!e;
+  if(e){renderDetail(e);document.title=e.ko+' · 고등학교 생활 표현 사전'}
+  else{renderList();document.title='고등학교 생활 표현 사전'}
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+$('q').addEventListener('input',renderList);
+
+/* ---- speech: browser's built-in Korean voice ---- */
+let koVoice=null,voiceCount=0;
+function loadVoices(){
+  if(!('speechSynthesis' in window))return;
+  const v=speechSynthesis.getVoices();
+  voiceCount=v.length;
+  koVoice=v.find(x=>/^ko([-_]|$)/i.test(x.lang))||null;
+}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.addEventListener('voiceschanged',loadVoices)}
+
+function showNote(msg){
+  const n=$('note');
+  if(n){n.textContent=msg;n.classList.add('show')}
+}
+function say(text,btn){
+  if(!('speechSynthesis' in window)){
+    showNote('이 브라우저는 음성 재생을 지원하지 않아요. Chrome이나 Safari에서 열어 주세요. · Этот браузер не поддерживает озвучку. Откройте страницу в Chrome или Safari.');
+    return;
+  }
+  loadVoices();
+  if(voiceCount&&!koVoice){
+    showNote('이 기기에서 한국어 음성을 찾지 못했어요. 기기 설정에서 한국어 음성을 설치해 주세요. · На устройстве не найден корейский голос. Установите его в настройках устройства.');
+  }
+  speechSynthesis.cancel();
+  document.querySelectorAll('.on').forEach(b=>b.classList.remove('on'));
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ko-KR';
+  if(koVoice)u.voice=koVoice;
+  u.rate=$('slow').checked?0.6:0.95;
+  const done=()=>btn.classList.remove('on');
+  u.onend=done;u.onerror=done;
+  btn.classList.add('on');
+  speechSynthesis.speak(u);
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-say]');
+  if(b)say(b.dataset.say,b);
+});
+
+route();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
